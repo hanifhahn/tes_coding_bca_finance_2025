@@ -1,6 +1,6 @@
 "use client";
-import React, { useState, ChangeEvent, FormEvent } from 'react';
-import { FileText, CheckCircle, Clock, Upload, Send, Eye, User } from 'lucide-react';
+import  { useState, ChangeEvent, FormEvent } from 'react';
+import { FileText, CheckCircle, Clock, Send, Eye, User } from 'lucide-react';
 
 type Role = 'customer' | 'marketing' | 'backoffice';
 type ApplicationStatus = 'pending' | 'approved' | 'rejected' | 'disbursed';
@@ -32,11 +32,12 @@ interface CreditFormData {
   angsuran: string;
 }
 
-const CreditManagementSystem = () => {
+const TesCodingBCAFinance = () => {
   const [activeRole, setActiveRole] = useState<Role>('customer');
   const [applications, setApplications] = useState<Application[]>([
-    { id: 'APP001', customer: 'John Doe', vehicle: 'Toyota Avanza', status: 'pending', amount: 150000000, submittedDate: '2024-12-01' },
-    { id: 'APP002', customer: 'Jane Smith', vehicle: 'Honda Jazz', status: 'approved', amount: 200000000, submittedDate: '2024-11-28' },
+    { id: 'BCAF001', customer: 'John Doe', vehicle: 'Toyota Avanza', status: 'pending', amount: 150000000, submittedDate: '2010-12-05' },
+    { id: 'BCAF002', customer: 'John Doe', vehicle: 'Toyota Avanza', status: 'approved', amount: 150000000, submittedDate: '2020-12-05' },
+    { id: 'BCAF003', customer: 'John Doe', vehicle: 'Toyota Avanza', status: 'approved', amount: 150000000, submittedDate: '2025-12-05' }
   ]);
   
   const [showForm, setShowForm] = useState(false);
@@ -121,8 +122,7 @@ const CreditManagementSystem = () => {
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <FileText className="w-8 h-8 text-indigo-600" />
-              <h1 className="text-2xl font-bold text-gray-800">PT. JKL Credit System</h1>
+              <h1 className="text-2xl font-bold text-gray-800">Test Coding BCA Finance 2025</h1>
             </div>
             <div className="flex space-x-2">
               <button
@@ -167,8 +167,6 @@ const CreditManagementSystem = () => {
         {activeRole === 'customer' && (
           <div>
             <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4">Dashboard Konsumen</h2>
-              <p className="text-gray-600 mb-4">Ajukan kredit kendaraan secara online dengan mudah dan cepat</p>
               <button
                 onClick={() => setShowForm(!showForm)}
                 className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition"
@@ -371,11 +369,6 @@ const CreditManagementSystem = () => {
         {/* Marketing View */}
         {activeRole === 'marketing' && (
           <div>
-            <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4">Dashboard Marketing</h2>
-              <p className="text-gray-600">Review dan approve pengajuan kredit dari konsumen</p>
-            </div>
-
             <div className="bg-white rounded-lg shadow-md p-6">
               <h3 className="text-lg font-bold text-gray-800 mb-4">Daftar Pengajuan</h3>
               <div className="space-y-3">
@@ -423,11 +416,6 @@ const CreditManagementSystem = () => {
         {/* Backoffice View */}
         {activeRole === 'backoffice' && (
           <div>
-            <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4">Dashboard Admin Backoffice</h2>
-              <p className="text-gray-600">Kelola dokumen dan pencairan dana</p>
-            </div>
-
             <div className="bg-white rounded-lg shadow-md p-6">
               <h3 className="text-lg font-bold text-gray-800 mb-4">Pengajuan Approved</h3>
               <div className="space-y-3">
@@ -444,20 +432,6 @@ const CreditManagementSystem = () => {
                         <span className="text-sm font-medium capitalize">{app.status}</span>
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 mt-3">
-                      <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center justify-center">
-                        <Upload className="w-4 h-4 mr-2" />
-                        Upload Kontrak
-                      </button>
-                      <button className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition flex items-center justify-center">
-                        <FileText className="w-4 h-4 mr-2" />
-                        Generate PO
-                      </button>
-                      <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition flex items-center justify-center col-span-2">
-                        <CheckCircle className="w-4 h-4 mr-2" />
-                        Proses Pencairan
-                      </button>
-                    </div>
                   </div>
                 ))}
               </div>
@@ -469,4 +443,4 @@ const CreditManagementSystem = () => {
   );
 };
 
-export default CreditManagementSystem;
+export default TesCodingBCAFinance;
